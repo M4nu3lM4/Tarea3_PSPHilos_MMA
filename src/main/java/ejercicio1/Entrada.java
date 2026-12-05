@@ -19,7 +19,7 @@ public class Entrada {
 
     private void setNumEntrada(int numEntrada) {
         Objects.requireNonNull(numEntrada,"El número de la entrada no puede ser nula.");
-        if (numEntrada < 0){
+        if (numEntrada <= 0){
             throw new IllegalArgumentException("El número de la entrada debe ser mayor que 0");
         }
         this.numEntrada = numEntrada;

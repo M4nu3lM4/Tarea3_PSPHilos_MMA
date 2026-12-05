@@ -6,11 +6,11 @@ import java.util.Objects;
 
 public class Concierto {
     private int aforoInicial;
-    private int entradasVendidas;
+    private List<Entrada> entradasVendidas;
 
     public Concierto(int aforoInicial, int entradasVendidas) {
         setAforoInicial(aforoInicial);
-        setEntradasVendidas(entradasVendidas);
+        setEntradasVendidas(new ArrayList<>());
     }
 
     public int getAforoInicial() {
@@ -26,24 +26,31 @@ public class Concierto {
         this.aforoInicial = aforoInicial;
     }
 
-    public int getEntradasVendidas() {
+    public List<Entrada> getEntradasVendidas() {
         return entradasVendidas;
     }
 
-    private void setEntradasVendidas(int entradasVendidas) {
+    private void setEntradasVendidas(List<Entrada> entradasVendidas) {
         Objects.requireNonNull(entradasVendidas,"Las entradas vendidas no pueden ser nulas.");
-
-        if (entradasVendidas < 0){
-            throw new IllegalArgumentException("Las entradas vendidas no pueden ser menor que 0");
-        }
+        this.entradasVendidas = entradasVendidas;
     }
 
-    private List<Entrada> venderEntradas(Cliente cliente, String taquilla){
-        List<Entrada> localidad = new ArrayList<>();
+    public synchronized List<Entrada> venderEntradas(Cliente cliente, String taquilla){
+        Objects.requireNonNull(cliente,"No se puede vender entradas a un cliente nulo");
+        Objects.requireNonNull(taquilla,"No se pueden vender entradaas en una taquilla nula");
 
-        if (cliente.getNumEntradasSolicita() < entradasVendidas){
-            localidad.add(1,new Entrada(1,"Raul","cinesa"));
+        List<Entrada> venta = new ArrayList<>();
+
+        int quedan = aforoInicial - entradasVendidas.size();
+
+        if (cliente.getNumEntradasSolicita() < quedan){
+            for (int i = 0; i < cliente.getNumEntradasSolicita(); i++) {
+                int numero = entradasVendidas.size() + 1;
+                Entrada entrada = new Entrada(numero, cliente.getNombreCliente(),taquilla);
+                entradasVendidas.add(entrada);
+                venta.add(entrada);
+            }
         }
-        return localidad;
+        return venta;
     }
 }

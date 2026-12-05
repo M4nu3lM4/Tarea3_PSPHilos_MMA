@@ -29,7 +29,7 @@ public class Cliente {
 
     private void setNumEntradasSolicita(int numEntradasSolicita) {
         Objects.requireNonNull(numEntradasSolicita,"El número de entradas no puede ser nulo.");
-        if (numEntradasSolicita < 0){
+        if (numEntradasSolicita <= 0){
             throw new IllegalArgumentException("El número de entradas solicitadas no puede ser menor que 0.");
         }
         this.numEntradasSolicita = numEntradasSolicita;
