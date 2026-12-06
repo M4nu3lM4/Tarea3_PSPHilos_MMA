@@ -8,7 +8,7 @@ public class Concierto {
     private int aforoInicial;
     private List<Entrada> entradasVendidas;
 
-    public Concierto(int aforoInicial, int entradasVendidas) {
+    public Concierto(int aforoInicial) {
         setAforoInicial(aforoInicial);
         setEntradasVendidas(new ArrayList<>());
     }
@@ -43,7 +43,7 @@ public class Concierto {
 
         int quedan = aforoInicial - entradasVendidas.size();
 
-        if (cliente.getNumEntradasSolicita() < quedan){
+        if (cliente.getNumEntradasSolicita() <= quedan){
             for (int i = 0; i < cliente.getNumEntradasSolicita(); i++) {
                 int numero = entradasVendidas.size() + 1;
                 Entrada entrada = new Entrada(numero, cliente.getNombreCliente(),taquilla);

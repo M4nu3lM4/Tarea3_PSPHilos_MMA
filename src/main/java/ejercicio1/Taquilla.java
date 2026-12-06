@@ -10,10 +10,10 @@ public class Taquilla {
     private Concierto concierto;
 
 
-    public Taquilla(String nombre, List<Cliente> cola, Concierto concierto) {
-        this.nombre = nombre;
-        this.cola = cola;
-        this.concierto = concierto;
+    public Taquilla(String nombre,Concierto concierto,List<Cliente> cola) {
+        setNombre(nombre);
+        setConcierto(concierto);
+        setCola(cola);
     }
 
     public String getNombre() {
@@ -51,11 +51,10 @@ public class Taquilla {
         for (Cliente cliente : cola) {
             System.out.println(Thread.currentThread().getName() + " - "
                     + cliente.getNombreCliente() + " solicita " +
-                    cliente.getNumEntradasSolicita() + "entradas");
-
+                    cliente.getNumEntradasSolicita() + " entradas");
 
             try {
-                Thread.sleep(1000);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 System.err.println("ERROR: el hilo se ha interrumpido.");
             }
@@ -64,16 +63,13 @@ public class Taquilla {
 
             if (venta.isEmpty()) {
                 System.out.println("Localidades insuficientes para: " + cliente.getNombreCliente());
-
-            }else {
-                System.out.print("Entradas entregadas a "+cliente.getNombreCliente() + " :");
-                for (Entrada entrada : venta){
-                    System.out.print(entrada.getNumEntrada() + " ");
+            } else {
+                String numeros = "";
+                for (Entrada entrada : venta) {
+                    numeros = numeros + entrada.getNumEntrada() + " ";
                 }
-                System.out.println();
+                System.out.println("Entradas entregadas a " + cliente.getNombreCliente() + ": " + numeros);
             }
-
-
         }
     }
 }
