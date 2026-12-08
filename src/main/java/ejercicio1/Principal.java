@@ -35,7 +35,8 @@ public class Principal {
 
         Thread hilo2 = new Thread(new TaquillaRunnable(taquilla2),"hilo-2");
 
-        Thread hilo3 = new Thread(() -> taquilla3.atenderCola(),"hilo-3");
+        Runnable tarea3 = () -> taquilla3.atenderCola();
+        Thread hilo3 = new Thread(tarea3, "Hilo-3");
 
         hilo1.start();
         hilo2.start();

@@ -39,7 +39,7 @@ public class Encargo {
     public void setNumFotos(int numFotos) {
         Objects.requireNonNull(numFotos,"El número de fotos no puede ser nulo.");
 
-        if (numFotos <= 0){
+        if (numFotos < 0){
             throw new IllegalArgumentException("El numero de fotos no puede ser menor o igual a 0");
         }
         this.numFotos = numFotos;
